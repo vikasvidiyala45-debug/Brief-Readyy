@@ -2,7 +2,7 @@
 
 Paste a client's message. BriefReady shows what is **Confirmed**, what is **Unclear** and what is **Missing**, then gives you a brief, a checklist and questions to send. You can edit all of it.
 
-**Live link:** _add your Vercel link here_
+**Live link:** https://brief-readyy-rho.vercel.app
 
 ## What it does
 - Shows the client's message with every quote highlighted. Click a point to see its words, or click the words to see the point.
