@@ -10,7 +10,7 @@ Do this after all three members' files are in the GitHub repository. Before that
 6. Open `your-link/api/health`. It should show `"aiKeySet":true`.
 7. Try the bakery sample. If the page says the AI could not finish, open the project's **Logs** in Vercel:
    - status 400 or 403: the key is wrong or not allowed
-   - status 404: the model name has changed. Set `GEMINI_MODEL` to a current Flash model
+   - status 404: the model name has changed. Add an environment variable `GEMINI_MODEL` with a current Flash-Lite model
    - status 429: the free limit is used up for now
 8. Open the link in a private window to make sure judges can see it without signing in.
 

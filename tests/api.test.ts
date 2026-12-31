@@ -35,6 +35,14 @@ describe("POST /api/analyse", () => {
     vi.stubGlobal("fetch", async () => { throw new DOMException("", "TimeoutError"); });
     expect(await (await send({ text })).json()).toMatchObject({ notice: "ai_timeout" });
   });
+  test("tries the second model when the first is too slow", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubEnv("GEMINI_API_KEY", "test");
+    const call = vi.fn(async (_url: string) => { if (call.mock.calls.length === 1) throw new DOMException("", "TimeoutError"); return reply([]); });
+    vi.stubGlobal("fetch", call);
+    expect(await (await send({ text })).json()).toMatchObject({ engine: "ai+rules" });
+    expect(call.mock.calls[0][0]).not.toBe(call.mock.calls[1][0]);
+  });
   test("limits repeated use", async () => {
     vi.stubEnv("GEMINI_API_KEY", "");
     for (let i = 0; i < 12; i++) await send({ text }, "same");

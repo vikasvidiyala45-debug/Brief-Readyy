@@ -3,7 +3,7 @@
 Run on 31 December 2026, **without an AI key** (our own rules only).
 
 ## Automatic tests
-- 32 of 32 rule, Quote Lock and server tests pass (`npm test`).
+- 33 of 33 rule, Quote Lock and server tests pass (`npm test`).
 - 6 of 6 browser tests pass in Chrome: 3 journeys, each at computer size and at 360 px phone size (`npm run test:e2e`).
 
 The AI in these tests is a stand-in that sends invented quotes, errors and time-outs. **The real Gemini connection still has to be tested with our key.**

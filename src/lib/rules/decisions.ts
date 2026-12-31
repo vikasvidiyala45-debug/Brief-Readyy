@@ -8,7 +8,7 @@ const said = (re: RegExp) => (ps: Point[]) => ps.some((p) => p.spans.some((s) =>
 /** Decisions a builder needs before starting. If the request never mentions one, it is Missing. */
 export const DECISIONS: Decision[] = [
   { key: "project", category: "project", title: "What is being made", reason: "The request does not say what to make.", question: "What would you like us to make: a website, an app, or something else?", settled: has("project") },
-  { key: "page", category: "page", title: "What must be included", reason: "No pages, parts or features are named.", question: "What pages or features must be in the first version?", settled: (p) => has("page")(p) || has("feature")(p) },
+  { key: "page", category: "page", title: "What must be included", reason: "We did not find any pages or features in the message.", question: "What pages or features must be in the first version?", settled: (p) => has("page")(p) || has("feature")(p) },
   { key: "deadline", category: "deadline", title: "Deadline", reason: "No date is mentioned.", question: "By what date must this be finished?", settled: has("deadline") },
   { key: "budget", category: "budget", title: "Budget", reason: "No amount is mentioned.", question: "What budget range should we plan for?", settled: has("budget") },
   { key: "approval", category: "approval", title: "Who approves it, and when it is finished", reason: "Nobody is named to approve the work, and there is no finish line.", question: "Who will approve the finished work, and what must work before you call it done?", settled: has("approval") },

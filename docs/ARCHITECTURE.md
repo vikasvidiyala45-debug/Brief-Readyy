@@ -28,6 +28,7 @@
 
 ## Changes from the Round 1 plan
 - Round 1 said we would choose an AI plan that does not train on the text. Google's free plan may use text to improve its products. The website says so, and we hide emails, UPI IDs and phone numbers first. A paid plan would remove this gap.
+- We first used Gemini 3.8 Flash. On the live site it did not answer within 20 or 30 seconds in three tries, so we moved to Gemini 3.5 Flash-Lite, with Gemini 3.6 Flash as a backup.
 - We added domain and hosting to the list of missing decisions.
 
 ## Known limits

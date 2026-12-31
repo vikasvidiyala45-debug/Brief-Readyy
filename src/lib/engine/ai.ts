@@ -31,25 +31,37 @@ const SCHEMA = {
 
 export type AiResult = { ok: true; suggestions: Suggestion[] } | { ok: false; notice: Notice };
 
+/** Fast model first, then a second one if the first is slow or fails. Together they stay under 30 seconds. */
+const MODELS = [{ name: "gemini-3.5-flash-lite", wait: 12_000 }, { name: "gemini-3.6-flash", wait: 16_000 }];
+
 /** The only file that talks to an AI provider. To change provider, change this file. */
 export async function askAi(text: string): Promise<AiResult> {
   const key = process.env.GEMINI_API_KEY?.trim();
   if (!key) return { ok: false, notice: "ai_off" };
-  const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+  const chosen = process.env.GEMINI_MODEL?.trim();
+  const models = chosen ? [{ name: chosen, wait: 12_000 }, ...MODELS.filter((m) => m.name !== chosen)].slice(0, 2) : MODELS;
+  let result: AiResult = { ok: false, notice: "ai_failed" };
+  for (const m of models) {
+    result = await askModel(key, m.name, m.wait, text);
+    if (result.ok) break;
+  }
+  return result;
+}
+
+async function askModel(key: string, model: string, wait: number, text: string): Promise<AiResult> {
   try {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(wait),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
         contents: [{ role: "user", parts: [{ text: `Client message:\n<message>\n${maskPrivate(text)}\n</message>` }] }],
-        // Low thinking: this is a short reading job, and the default level was too slow on the live site.
         generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA, thinkingConfig: { thinkingLevel: "low" } },
       }),
     });
     if (!res.ok) {
-      console.error("AI request failed with status", res.status); // never log the message itself
+      console.error("AI request failed:", model, "status", res.status); // never log the message itself
       return { ok: false, notice: res.status === 429 || res.status === 503 ? "ai_busy" : "ai_failed" };
     }
     const data = await res.json();
@@ -59,7 +71,7 @@ export async function askAi(text: string): Promise<AiResult> {
     return { ok: true, suggestions: parsed.data.points.map((p) => ({ ...p, from: "ai" as const })).filter((p) => !p.quote.includes("##")) };
   } catch (e) {
     const timeout = e instanceof Error && e.name === "TimeoutError";
-    console.error("AI request failed:", timeout ? "timeout" : e instanceof Error ? e.name : "unknown");
+    console.error("AI request failed:", model, timeout ? "timeout" : e instanceof Error ? e.name : "unknown");
     return { ok: false, notice: timeout ? "ai_timeout" : "ai_failed" };
   }
 }
