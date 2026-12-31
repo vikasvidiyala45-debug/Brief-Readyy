@@ -11,6 +11,12 @@ describe("Rules", () => {
   test("an opening date is not treated as the work deadline", () => {
     expect(bakery.find((p) => p.title.includes("14 February"))?.label).toBe("unclear");
   });
+  test("a friendly look is vague, but mobile friendly is a clear request", () => {
+    const vague = (t: string) => buildReview(t, null).points.filter((p) => p.label === "unclear").map((p) => p.title);
+    expect(vague("We need a website that feels friendly.")).toEqual(["Look and feel: “friendly”"]);
+    expect(vague("We need a user-friendly website.")).toEqual(["Ease of use: “user-friendly”"]);
+    expect(vague("We need a mobile friendly website.")).toEqual([]);
+  });
   test("never asks more than seven questions, and scope comes before style", () => {
     const q = makeQuestions(bakery);
     expect(q.length).toBeLessThanOrEqual(7);
