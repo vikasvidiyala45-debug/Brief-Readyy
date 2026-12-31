@@ -20,7 +20,7 @@ export const VAGUE_WORDS: VagueWord[] = [
   { pattern: /\b(user[- ]friendly|easy to use|intuitive)\b/gi, category: "style", title: "Ease of use", reason: "does not say who will use it or what must be easy", question: "Who will use it most, and which task must be easiest for them?" },
   { pattern: /\b(asap|as soon as possible|urgent(?:ly)?|quick(?:ly)?|soon|immediately|at the earliest|in a hurry)\b/gi, category: "deadline", title: "Deadline", reason: "is not a date", question: WHEN },
   { pattern: /\b((?:budget is|on a) (?:tight|low|limited|small)(?: budget)?|(?:tight|low|limited|small|reasonable) (?:budget|price|cost)|cheap|affordable|not too (?:expensive|costly))\b/gi, category: "budget", title: "Budget", reason: "does not give an amount", question: MONEY },
-  { pattern: /\b(etc|and so on|and stuff|all the usual(?: \w+)?|usual (?:things|stuff|pages|features)|everything|standard features|a few (?:pages|features|things)|some (?:pages|features|things))\b/gi, category: "page", title: "Full list of what to include", reason: "leaves the list open", question: SCOPE },
+  { pattern: /\b(etc|and so on|and stuff|all the usual(?: \w+)?|usual (?:things|stuff|pages|features)|everything (?:else|needed|required|we need)|standard features|a few (?:pages|features|things)|some (?:pages|features|things))\b/gi, category: "page", title: "Full list of what to include", reason: "leaves the list open", question: SCOPE },
 ];
 
 /** Words that turn a statement into a maybe. */

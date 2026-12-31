@@ -73,6 +73,7 @@ export function quoteLock(text: string, suggestions: Suggestion[]): LockResult {
       const words = stems(title), known = new Set(stems(quote));
       if (words.length && words.filter((w) => known.has(w)).length / words.length < 0.5) title = quote; // the title drifted, so use the client's words
     }
+    title = title.charAt(0).toUpperCase() + title.slice(1);
     let { category } = s;
     const near = around(text, start, end);
     if ((category === "feature" || category === "page") && NEGATIVE.test(`${near.clause}${quote}`)) {
@@ -85,9 +86,10 @@ export function quoteLock(text: string, suggestions: Suggestion[]): LockResult {
     const unclear = !!s.unclear || !!hedge;
     const span: Span = { source: "request", text: quote, start, end };
     const base = { category, title };
+    const why = s.from === "ai" && hedge ? `“${hedge}” means this is not decided yet.` : s.unclear ? s.reason ?? "The wording could mean more than one thing." : `“${hedge}” means this is not decided yet.`;
     points.push({
       id: "", ...base, from: s.from, label: unclear ? "unclear" : "confirmed", spans: [span], key: unclear ? questionKey(base) : undefined,
-      reason: unclear ? s.unclear && s.reason ? s.reason : `“${hedge}” means this is not decided yet.` : "Stated in the client’s message.",
+      reason: unclear ? why : "Stated in the client’s message.",
       question: unclear ? s.question || ask(base) : undefined,
     });
   }

@@ -3,10 +3,10 @@
 Run on 31 December 2026, **without an AI key** (our own rules only).
 
 ## Automatic tests
-- 33 of 33 rule, Quote Lock and server tests pass (`npm test`).
+- 34 of 34 rule, Quote Lock and server tests pass (`npm test`).
 - 6 of 6 browser tests pass in Chrome: 3 journeys, each at computer size and at 360 px phone size (`npm run test:e2e`).
 
-The AI in these tests is a stand-in that sends invented quotes, errors and time-outs. **The real Gemini connection still has to be tested with our key.**
+The AI in these tests is a stand-in that sends invented quotes, errors and time-outs. The real Gemini was tried by hand on the live site (see the end of this report).
 
 ## Scores on our 20 test messages (`npm run eval`)
 | Measure | Round 1 goal | First run | After fixes |
@@ -28,7 +28,17 @@ The AI in these tests is a stand-in that sends invented quotes, errors and time-
 
 ## Not measured yet
 - Time saved, and which questions people would send (see USER-FEEDBACK.md)
-- Results with the real AI
+- Scores on the 20 messages with the real AI switched on
+
+## First checks of the live site with Gemini
+Run on 31 December 2026 by Claude, using the live link.
+
+| What we saw | What was changed |
+|---|---|
+| Gemini 3.8 Flash did not answer in three tries, with limits of 20 and 30 seconds | Moved to Gemini 3.5 Flash-Lite, with 3.6 Flash as a backup |
+| A message with a phone number timed out twice. The same message without it worked | Phone numbers are now replaced with "[hidden]" instead of a row of # signs |
+| One AI reason contained broken text | Only one clean sentence is accepted. Otherwise our own wording is used |
+| A dance school message: our rules missed the timetable and the fees, and the AI found both | None needed |
 
 ## Our own tests with Gemini
 | Message | What it got right | What it got wrong | Tested by |

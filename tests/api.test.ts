@@ -23,6 +23,14 @@ describe("POST /api/analyse", () => {
     expect(String(call.mock.calls[0][1].body)).not.toContain("9876543210");
     expect(call.mock.calls[0][0]).not.toContain("test");
   });
+  test("never shows broken text from the AI", async () => {
+    vi.stubEnv("GEMINI_API_KEY", "test");
+    vi.stubGlobal("fetch", async () => reply([{ category: "feature", title: "vet profiles", quote: "vet profiles", unclear: true, reason: "It is tentative.sO unclear.sCis it?", question: "Do you want it?lQYes?" }]));
+    const { points } = await (await send({ text: "We need a website with vet profiles." })).json();
+    const p = points.find((x: { title: string }) => x.title === "Vet profiles");
+    expect(p.reason).toBe("The wording could mean more than one thing.");
+    expect(p.question).toBe("Do you want vet profiles in the first version, or can it come later?");
+  });
   test.each([["busy", 429, "ai_busy"], ["bad key", 400, "ai_failed"]])("falls back to rules when the AI is %s", async (_n, status, notice) => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubEnv("GEMINI_API_KEY", "test"); vi.stubGlobal("fetch", async () => new Response("", { status }));
