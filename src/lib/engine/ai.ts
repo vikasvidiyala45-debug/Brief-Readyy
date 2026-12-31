@@ -40,11 +40,12 @@ export async function askAi(text: string): Promise<AiResult> {
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(30_000),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: INSTRUCTIONS }] },
         contents: [{ role: "user", parts: [{ text: `Client message:\n<message>\n${maskPrivate(text)}\n</message>` }] }],
-        generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA },
+        // Low thinking: this is a short reading job, and the default level was too slow on the live site.
+        generationConfig: { responseMimeType: "application/json", responseSchema: SCHEMA, thinkingConfig: { thinkingLevel: "low" } },
       }),
     });
     if (!res.ok) {

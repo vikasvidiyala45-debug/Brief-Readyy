@@ -20,7 +20,7 @@
 4. If the title does not match the quote, the client's words replace it.
 5. If the rules and the AI disagree, the more careful label wins.
 
-**Rules always run.** If the AI is off, busy or slow (20 seconds), the user still gets a review and is told it was limited. If the server cannot be reached, the same rules run in the browser.
+**Rules always run.** If the AI is off, busy or slow (30 seconds), the user still gets a review and is told it was limited. If the server cannot be reached, the same rules run in the browser.
 
 **No database.** Messages are not saved or logged. The cost is that a refresh clears your work, so the page warns you first.
 

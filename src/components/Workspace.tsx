@@ -57,7 +57,7 @@ export function Workspace({ intro, example }: { intro: ReactNode; example: React
     setBusy(true); setError("");
     let result: Review | null = null;
     try {
-      const res = await fetch("/api/analyse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: message }), signal: AbortSignal.timeout(28_000) });
+      const res = await fetch("/api/analyse", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: message }), signal: AbortSignal.timeout(42_000) });
       if (res.ok) result = await res.json();
       else if (res.status < 500) { setError((await res.json().catch(() => null))?.error ?? "Something went wrong. Please try again."); setBusy(false); return; }
     } catch { /* fall through to the rules in the browser */ }

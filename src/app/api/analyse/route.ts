@@ -4,7 +4,7 @@ import { allow } from "@/lib/engine/rate-limit";
 import { buildReview } from "@/lib/engine/review";
 import { MAX_LENGTH, MIN_LENGTH } from "@/lib/types";
 
-export const maxDuration = 30;
+export const maxDuration = 45;
 const Body = z.object({ text: z.string().max(MAX_LENGTH).refine((t) => t.trim().length >= MIN_LENGTH) });
 const fail = (error: string, status: number) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
 

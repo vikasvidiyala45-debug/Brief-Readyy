@@ -51,8 +51,8 @@ a { color: var(--plum); text-underline-offset: 3px; }
 .line-edit:hover, .line-edit:focus { border-bottom-color: var(--plum); }
 .line-edit.open { color: var(--gap-ink); }
 
-.tabs { display: flex; gap: .25rem; overflow-x: auto; border-bottom: 2px solid var(--line); }
-.tabs button { padding: .7rem .9rem; border: 0; border-bottom: 4px solid transparent; margin-bottom: -2px; background: none; color: var(--soft); cursor: pointer; white-space: nowrap; }
+.tabs { display: flex; gap: .25rem; overflow-x: auto; overflow-y: hidden; border-bottom: 2px solid var(--line); }
+.tabs button { padding: .7rem .9rem; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--soft); cursor: pointer; white-space: nowrap; }
 .tabs button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-bottom-color: var(--plum); }
 .tabs button:focus-visible { outline-offset: -3px; }
 
